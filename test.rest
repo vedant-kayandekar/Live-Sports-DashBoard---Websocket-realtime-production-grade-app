@@ -1,0 +1,18 @@
+
+### POST - Create Match
+POST http://localhost:8000/matches
+Content-Type: application/json
+
+{
+    "sport": "football",
+    "homeTeam": "Home FC",
+    "awayTeam": "Away FC",
+    "startTime": "2026-12-17T10:00:00.000Z",
+    "endTime": "2026-12-17T12:00:00.000Z",
+    "homeScore": 2,
+    "awayScore": 1
+}
+
+###
+
+GET http://localhost:8000/matches
