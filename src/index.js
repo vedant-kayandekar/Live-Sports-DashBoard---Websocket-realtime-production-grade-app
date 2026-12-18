@@ -1,6 +1,5 @@
 import  express from 'express';
 import { matchRouter } from './routes/matches.js';
-import { httpUrl } from 'zod';
 import http from 'http';
 import { attachWebSocketSever } from './ws/server.js';
 

@@ -1,4 +1,4 @@
-import { WebSocketServer } from 'ws';
+import { WebSocket, WebSocketServer } from 'ws';
 
 function senJSon(socket, payload){
 
@@ -22,6 +22,8 @@ export function attachWebSocketSever(server){
         path: '/ws',
         maxPayload: 1024 * 1024
     })
+
+    
 
     wss.on('connection', (socket) => {
         socket.isAlive = true;
