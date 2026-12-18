@@ -4,7 +4,7 @@ POST http://localhost:8000/matches
 Content-Type: application/json
 
 {
-    "sport": "football",
+    "sport": "Cricket",
     "homeTeam": "Home FC",
     "awayTeam": "Away FC",
     "startTime": "2026-12-17T10:00:00.000Z",
@@ -16,3 +16,39 @@ Content-Type: application/json
 ###
 
 GET http://localhost:8000/matches
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### PATCH - Update Home Score
+PATCH http://localhost:8000/matches/1/score
+Content-Type: application/json
+
+{
+    "homeScore": 5
+}
+
+### PATCH - Update Away Score
+PATCH http://localhost:8000/matches/PUT_MATCH_ID_HERE/score
+Content-Type: application/json
+
+{
+    "awayScore": 2
+}
