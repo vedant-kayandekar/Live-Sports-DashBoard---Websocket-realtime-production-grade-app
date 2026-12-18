@@ -57,7 +57,7 @@ matchRouter.post('/', async (req,res) => {
         res.status(201).json({ data: event });
 
     } catch (error) {
-        res.status(500).json({error: 'Failed to create match',details: error.message});
+        res.status(500).json({error: 'Failed to create match', details: error.message});
     }
 })
 
