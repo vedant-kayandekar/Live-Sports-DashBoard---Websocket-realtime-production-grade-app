@@ -1,4 +1,5 @@
 import { WebSocket, WebSocketServer } from 'ws';
+import { wsArcjet } from '../arcjet.js';
 
 function senJSon(socket, payload){
 
@@ -25,13 +26,39 @@ export function attachWebSocketSever(server){
 
     
 
-    wss.on('connection', (socket) => {
+    wss.on('connection', async (socket, req) => {
+
+        socket.on('error', console.error);
+
+        if (wsArcjet) {
+            try {
+                const decision = await wsArcjet.protect(req);
+
+                if (decision.isDenied()) {
+                    if (decision.reason.isRateLimit()) {
+                    if (decision.reason.isRateLimit()) {
+                        socket.close(1008, 'Too Many Requests');
+                    } else {
+                        socket.close(1008, 'Forbidden');
+                    }
+                    return;
+                }
+            } catch (e) {
+                console.error('WS upgrade protection error', e);
+                socket.close(1011, 'Internal Server Error');
+                socket.destroy();
+                return;
+            }
+        }
+
+
+
         socket.isAlive = true;
         socket.on('pong', () => { socket.isAlive = true; });
 
         senJSon(socket, {type: 'welcome'});
 
-        socket.on('error', console.error);
+        
     });
 
     const interval = setInterval(() => {
