@@ -4,13 +4,13 @@ POST http://localhost:8000/matches
 Content-Type: application/json
 
 {
-    "sport": "Cricket",
-    "homeTeam": "Home FC",
-    "awayTeam": "Away FC",
+    "sport": "MMA",
+    "homeTeam": "Justin",
+    "awayTeam": "Mc Conor",
     "startTime": "2026-12-17T10:00:00.000Z",
     "endTime": "2026-12-17T12:00:00.000Z",
     "homeScore": 2,
-    "awayScore": 1
+    "awayScore": 5
 }
 
 ###
@@ -20,13 +20,34 @@ GET http://localhost:8000/matches
 
 
 
+### POST - Add Match Commentary
+POST http://localhost:8000/matches/9/commentary
+Content-Type: application/json
+
+{
+    "minute": 20,
+    "sequence": 121,
+    "period": "5 round",
+    "eventType": "Submission",
+    "actor": "Mac Conor",
+    "team": "MAC",
+    "message": "Win! Powerful finish from Mac.",
+    "metadata": {
+        "assist": "Sam Kerr"
+    },
+    "tags": ["submission", "jab"]
+}
 
 
 
 
 
 
+### GET - Fetch Commentary for Match 3
+GET http://localhost:8000/matches/1/commentary
 
+### GET - Fetch Commentary with Limit
+GET http://localhost:8000/matches/3/commentary?limit=10
 
 
 
