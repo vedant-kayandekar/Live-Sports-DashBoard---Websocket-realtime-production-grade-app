@@ -36,7 +36,6 @@ export function attachWebSocketSever(server){
 
                 if (decision.isDenied()) {
                     if (decision.reason.isRateLimit()) {
-                    if (decision.reason.isRateLimit()) {
                         socket.close(1008, 'Too Many Requests');
                     } else {
                         socket.close(1008, 'Forbidden');
