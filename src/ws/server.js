@@ -1,5 +1,5 @@
 import { WebSocket, WebSocketServer } from 'ws';
-import { wsArcjet } from '../arcjet';
+import { wsArcjet } from '../arcjet.js';
 
 function senJSon(socket, payload){
 
@@ -27,7 +27,9 @@ export function attachWebSocketSever(server){
     
 
     wss.on('connection', async (socket, req) => {
-        
+
+        socket.on('error', console.error);
+
         if (wsArcjet) {
             try {
                 const decision = await wsArcjet.protect(req);
@@ -56,7 +58,7 @@ export function attachWebSocketSever(server){
 
         senJSon(socket, {type: 'welcome'});
 
-        socket.on('error', console.error);
+        
     });
 
     const interval = setInterval(() => {
